@@ -3,9 +3,10 @@ import { DailyService } from './daily.service';
 import { DailyController } from './daily.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Daily } from './entities/daily.entity';
+import { User } from '../user/entities/user.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Daily])],
+  imports: [TypeOrmModule.forFeature([Daily, User])],
   controllers: [DailyController],
   providers: [DailyService],
 })

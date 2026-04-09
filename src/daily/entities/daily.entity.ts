@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { User } from '../../user/entities/user.entity';
 
 @Entity({ name: 'daily' })
 export class Daily {
@@ -32,4 +33,10 @@ export class Daily {
 
   @Column({ type: 'numeric', precision: 10, scale: 2 })
   netIncome!: number;
+
+  @ManyToOne(() => User, (user) => user.dailies, {
+    nullable: false,
+    onDelete: 'CASCADE',
+  })
+  user!: User;
 }
